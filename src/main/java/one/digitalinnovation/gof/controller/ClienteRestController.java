@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import one.digitalinnovation.gof.model.Cliente;
@@ -54,5 +55,13 @@ public class ClienteRestController {
 	public ResponseEntity<Void> deletar(@PathVariable Long id) {
 		clienteService.deletar(id);
 		return ResponseEntity.ok().build();
+
+	}
+
+	@GetMapping("/{id}/desconto")
+	public ResponseEntity<Double> calcularDesconto(@PathVariable Long id, @RequestParam double valorCompra) {
+		double desconto = clienteService.calcularDesconto(id, valorCompra);
+		return ResponseEntity.ok(desconto);
 	}
 }
+

@@ -10,6 +10,7 @@ import one.digitalinnovation.gof.model.ClienteRepository;
 import one.digitalinnovation.gof.model.Endereco;
 import one.digitalinnovation.gof.model.EnderecoRepository;
 import one.digitalinnovation.gof.service.ClienteService;
+import one.digitalinnovation.gof.service.DescontoStrategy;
 import one.digitalinnovation.gof.service.ViaCepService;
 
 /**
@@ -29,6 +30,10 @@ public class ClienteServiceImpl implements ClienteService {
 	private EnderecoRepository enderecoRepository;
 	@Autowired
 	private ViaCepService viaCepService;
+	@Autowired 
+	private DescontoComumStrategy descontoComumStrategy;
+	@Autowired
+	private DescontoVipStrategy descontoVipStrategy;
 	
 	// Strategy: Implementar os métodos definidos na interface.
 	// Facade: Abstrair integrações com subsistemas, provendo uma interface simples.
@@ -80,4 +85,20 @@ public class ClienteServiceImpl implements ClienteService {
 		clienteRepository.save(cliente);
 	}
 
+	@Override
+	public double calcularDesconto(Long id, double valorCompra) {
+		Cliente cliente = buscarPorId(id);
+		DescontoStrategy strategy; 
+		if (cliente.getClienteVip()) {
+			strategy = descontoVipStrategy;
+		}
+		else {
+			strategy = descontoComumStrategy;
+		}
+		double desconto = strategy.calcularDesconto(cliente, valorCompra);
+        clienteRepository.save(cliente);
+		return desconto;
+	}
+
 }
+

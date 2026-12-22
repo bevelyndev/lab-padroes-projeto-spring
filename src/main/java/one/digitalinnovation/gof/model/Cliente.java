@@ -13,7 +13,12 @@ public class Cliente {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Long id;
 	private String nome;
-	@ManyToOne
+	// Novos campos adicionados
+	private String email;
+    private String telefone;
+	private boolean clienteVip;
+	private boolean primeiraCompra = true;  
+    @ManyToOne
 	private Endereco endereco;
 
 	public Long getId() {
@@ -30,14 +35,41 @@ public class Cliente {
 
 	public void setNome(String nome) {
 		this.nome = nome;
-	}
+	} 
 
-	public Endereco getEndereco() {
+    public Endereco getEndereco() {
 		return endereco;
 	}
 
 	public void setEndereco(Endereco endereco) {
 		this.endereco = endereco;
 	}
+
+	// Getters e setters dos novos campos
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
+	}
+	public String getTelefone() {
+		return telefone;
+	}
+	public void setTelefone(String telefone) {
+		this.telefone = telefone;
+	}
+
+	public boolean getClienteVip() {
+        return clienteVip; 
+    }
+    public void setClienteVip( boolean clienteVip) {
+        this.clienteVip = clienteVip;
+    }
+    public boolean getPrimeiraCompra() {
+        return primeiraCompra; 
+    }
+    public void setPrimeiraCompra(boolean primeiraCompra) {
+        this.primeiraCompra = primeiraCompra;
+    }
 
 }
